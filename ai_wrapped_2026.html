@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI WRAPPED 2026 · Your Year in Review</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            spotify: {
+              green: '#1ED760',
+              black: '#0A0A0C',
+              dark: '#121216',
+              card: '#18181D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base & Custom Utilities */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #070709;
+      color: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Kinetic Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+
+    .animate-vinyl {
+      animation: spinVinyl 12s linear infinite;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      animation: slideUpFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    .delay-5 { animation-delay: 0.48s; }
+    .delay-6 { animation-delay: 0.58s; }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .glass-panel-light {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Soundwave bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-active .bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+    .eq-active .bar-2 { animation: eqBar 0.6s ease-in-out infinite 0.2s; }
+    .eq-active .bar-3 { animation: eqBar 0.9s ease-in-out infinite 0.1s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:justify-center py-4 px-3 sm:py-8 sm:px-6 bg-[#070709] selection:bg-[#1ED760] selection:text-black">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toast-text" class="px-4 py-2.5 rounded-full bg-white text-black text-xs font-semibold shadow-2xl flex items-center gap-2">
+      <span>✨</span> <span>Tersimpan!</span>
+    </div>
+  </div>
+
+  <!-- STORY / CARD VIEW CONTAINER (Fluid Height, Never Clipped) -->
+  <main id="story-app" class="relative w-full max-w-[520px] min-h-[600px] rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] border border-white/10 flex flex-col justify-between transition-colors duration-700 bg-[#0D0D11]">
+    
+    <!-- Dynamic Ambient Background Orbs -->
+    <div id="bg-layer" class="absolute inset-0 pointer-events-none overflow-hidden transition-all duration-700">
+      <div id="orb-1" class="absolute -top-24 -left-24 w-72 h-72 rounded-full blur-[90px] animate-glow bg-emerald-500/30"></div>
+      <div id="orb-2" class="absolute -bottom-24 -right-20 w-80 h-80 rounded-full blur-[100px] animate-glow bg-indigo-500/25" style="animation-delay: 2s;"></div>
+      <!-- Subtle geometric grid / dots -->
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+    </div>
+
+    <!-- TOP HUD: Segmented Progress Bars + Mode & Audio Controls -->
+    <header class="relative z-30 pt-4 px-5 pb-3 flex flex-col gap-3">
+      <!-- 12 Progress Segments (Clickable to jump directly to any slide) -->
+      <div id="progress-container" class="grid grid-cols-12 gap-1.5 w-full">
+        <!-- Generated via JS -->
+      </div>
+
+      <!-- Brand & Controls Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#1ED760] text-black text-xs font-extrabold shadow-sm">🎧</span>
+          <span id="hud-brand" class="text-[11px] font-bold tracking-widest uppercase opacity-85">AI WRAPPED 2026</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Audio Synth Toggle -->
+          <button id="btn-audio" type="button" title="Putar Musik Ambient" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
+            <div id="eq-bars" class="flex items-end gap-[2px] h-3.5">
+              <span class="bar-1 w-[2px] h-1.5 bg-current rounded-full"></span>
+              <span class="bar-2 w-[2px] h-2.5 bg-current rounded-full"></span>
+              <span class="bar-3 w-[2px] h-1 bg-current rounded-full"></span>
+            </div>
+            <span id="audio-label" class="text-[11px]">Sound Off</span>
+          </button>
+
+          <!-- Play / Pause Auto-Advance Toggle -->
+          <button id="btn-playpause" type="button" title="Jeda / Lanjut Otomatis" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition active:scale-95">
+            <svg id="icon-pause" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg id="icon-play" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+
+          <!-- View All (Scroll Mode) Toggle -->
+          <button id="btn-scroll-view" type="button" title="Tampilkan Semua dalam 1 Halaman" class="px-3 py-1.5 rounded-full bg-[#1ED760] text-black hover:brightness-110 text-[11px] font-extrabold shadow-sm transition active:scale-95">
+            Lihat Semua (Scroll)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACTIVE SLIDE CONTENT AREA (Expands naturally to fit 100% of text without cutting off) -->
+    <section id="slide-stage" class="relative z-10 flex-1 px-5 sm:px-7 py-4 flex flex-col justify-center">
+      <!-- Dynamic Slide HTML injected here -->
+    </section>
+
+    <!-- BOTTOM NAVIGATION FOOTER -->
+    <footer id="story-footer" class="relative z-30 px-5 pb-5 pt-3 flex items-center justify-between gap-3">
+      <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-30 disabled:pointer-events-none active:scale-95">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <span id="slide-counter" class="text-xs font-bold tracking-wider opacity-70">1 / 12</span>
+
+      <button id="btn-next" type="button" class="px-4 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-extrabold flex items-center gap-1.5 shadow-lg transition active:scale-95">
+        <span id="next-label">Selanjutnya</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- VERTICAL ALL-IN-ONE SCROLL VIEW (Editorial Full Page Mode) -->
+  <div id="scroll-all-view" class="hidden w-full max-w-2xl mx-auto px-1 sm:px-4 py-2 space-y-6">
+    <!-- Sticky Top Bar -->
+    <div class="sticky top-3 z-40 flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-[#141419]/95 backdrop-blur-xl border border-white/15 shadow-2xl">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#1ED760] text-black text-xs font-extrabold">🎧</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-wide text-white">AI WRAPPED 2026 · LIHAT SEMUA</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="downloadSummaryPNG()" type="button" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+          Simpan PNG
+        </button>
+        <button id="btn-back-story" type="button" class="px-3.5 py-1.5 rounded-full bg-[#1ED760] text-black text-xs font-extrabold hover:brightness-110 transition">
+          Mode Kartu / Slide
+        </button>
+      </div>
+    </div>
+
+    <div id="scroll-cards-container" class="space-y-6 pb-16">
+      <!-- All 12 slides rendered cleanly as full-height vertical cards -->
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Generating High-Res PNG Summary Card -->
+  <canvas id="export-canvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    /**
+     * AI WRAPPED 2026 — Responsive Story & Editorial Scroll Experience
+     * Updated so zero text or table rows ever get clipped on any viewport size.
+     */
+
+    // ==========================================
+    // 1. SLIDES DATA (100% Complete Original Copy)
+    // ==========================================
+    const SLIDES = [
+      {
+        id: 'intro',
+        theme: 'dark',
+        bgClass: 'bg-[#0B0E11]',
+        orb1: 'bg-[#1ED760]/30',
+        orb2: 'bg-cyan-500/25',
+        duration: 8500,
+        render: () => `
+          <div class="flex flex-col justify-between gap-6 py-2">
+            <div class="reveal-item">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1ED760]/15 border border-[#1ED760]/30 text-[#1ED760] text-xs font-bold tracking-wider uppercase">
+                🎧 AI WRAPPED 2026
+              </span>
+            </div>
+
+            <div class="space-y-5">
+              <h1 class="reveal-item delay-1 font-display text-3xl sm:text-[42px] font-bold leading-[1.12] tracking-tight text-white">
+                YOUR YEAR,<br/>
+                YOUR IDEAS,<br/>
+                YOUR MANY <span class="text-[#1ED760]">“BTW, KAK...”</span> MOMENTS
+              </h1>
+
+              <div class="reveal-item delay-2 p-5 rounded-3xl glass-panel space-y-3">
+                <p class="text-sm sm:text-[15px] leading-relaxed text-neutral-200">
+                  Tahun ini bukan cuma tentang mencari jawaban. Ini tentang membangun sesuatu, mencoba hal baru, memperbaiki yang belum sempurna, dan sesekali punya <strong class="text-white font-semibold">17 ide sekaligus</strong>.
+                </p>
+                <p class="text-sm font-bold text-[#1ED760]">
+                  Mari kita putar kembali perjalananmu! ✨
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal-item delay-3 flex items-center gap-2 text-xs text-neutral-400">
+              <span class="w-2 h-2 rounded-full bg-[#1ED760] animate-ping shrink-0"></span>
+              <span>Tekan Selanjutnya atau pilih "Lihat Semua (Scroll)" di atas</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '01',
+        theme: 'dark',
+        bgClass: 'bg-[#0F0C1D]',
+        orb1: 'bg-violet-500/35',
+        orb2: 'bg-fuchsia-500/25',
+        duration: 9000,
+        render: () => `
+          <div class="space-y-5 py-2">
+            <div class="reveal-item flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest uppercase text-violet-300">01 — KEPRIBADIAN SAYA DI 2026 🪄</span>
+            </div>
+
+            <div class="reveal-item delay-1 p-6 rounded-[28px] bg-gradient-to-br from-violet-600/30 via-fuchsia-600/20 to-transparent border border-violet-400/25 shadow-xl relative overflow-hidden">
+              <div class="absolute -right-3 -top-3 text-7xl opacity-20 select-none animate-float">🪄</div>
+              <p class="text-xs font-bold uppercase tracking-widest text-violet-300 mb-1.5">ARCHETYPE</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                THE AMBITIOUS BUILDER
+              </h2>
+              <p class="mt-2 text-sm font-semibold text-fuchsia-200">
+                Si Pemimpi yang Suka Membuat Sesuatu Jadi Nyata.
+              </p>
+            </div>
+
+            <div class="reveal-item delay-2 p-5 rounded-3xl glass-panel space-y-3">
+              <p class="text-sm sm:text-[15px] leading-relaxed text-neutral-200">
+                Kamu bukan tipe yang puas hanya dengan punya ide. Kamu ingin membangun aplikasi, membuat produk digital, mengembangkan portofolio, belajar teknologi, bahkan mencoba dunia animasi.
+              </p>
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-neutral-300">Dan kalau hasilnya belum sesuai ekspektasi?</span>
+                <span class="px-3 py-1 rounded-full bg-violet-500/25 text-violet-200 text-xs font-bold">Kita revisi lagi!</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '02',
+        theme: 'light',
+        bgClass: 'bg-[#F4F5F0]',
+        orb1: 'bg-emerald-400/30',
+        orb2: 'bg-amber-300/35',
+        duration: 9000,
+        render: () => `
+          <div class="space-y-5 py-2 text-neutral-900">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-neutral-500">02 — KONTRADIKSI TERBESAR SAYA ⚖️</span>
+            </div>
+
+            <h2 class="reveal-item delay-1 font-display text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-neutral-950">
+              Ingin semuanya super lengkap, tetapi tampilannya harus minimalis dan tidak ramai.
+            </h2>
+
+            <div class="reveal-item delay-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-white shadow-sm border border-neutral-200/80">
+                <span class="text-lg">🚀</span>
+                <p class="mt-1 text-xs font-bold text-neutral-900">Ekspektasi Fitur</p>
+                <p class="mt-1 text-xs text-neutral-600 leading-relaxed">Fitur sebanyak mungkin, sistem yang matang, kualitas profesional, dan pengalaman pengguna yang sempurna.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-neutral-900 text-white shadow-sm">
+                <span class="text-lg">✨</span>
+                <p class="mt-1 text-xs font-bold text-[#1ED760]">Ekspektasi Visual</p>
+                <p class="mt-1 text-xs text-neutral-300 leading-relaxed">Clean, lega, estetik, dan bebas elemen berantakan.</p>
+              </div>
+            </div>
+
+            <div class="reveal-item delay-3 p-4 rounded-2xl bg-amber-100/90 border border-amber-300/70">
+              <p class="text-xs sm:text-sm text-neutral-800 leading-relaxed">
+                Namun, begitu bagian atas dashboard sedikit berantakan, langsung:
+              </p>
+              <p class="mt-1.5 text-base sm:text-lg font-extrabold text-neutral-950">
+                "Kak, ini terlalu ramai." 😂
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '03',
+        theme: 'dark',
+        bgClass: 'bg-[#091310]',
+        orb1: 'bg-[#1ED760]/30',
+        orb2: 'bg-teal-500/20',
+        duration: 10500,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-[#1ED760]">03 — 5 TOPIK TERATAS SAYA 🏆</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">YOUR TOP 5 CONVERSATION GENRES</h2>
+            </div>
+
+            <div class="space-y-2.5">
+              ${[
+                { num: '01', title: 'AI & Pengembangan Aplikasi', desc: 'Membangun produk, fitur, database, dan sistem otomatisasi.', accent: 'text-[#1ED760]' },
+                { num: '02', title: 'Desain Produk Digital & Branding', desc: 'Identitas visual, UI/UX, website, dan pengalaman pengguna.', accent: 'text-emerald-300' },
+                { num: '03', title: 'Proyek Kreatif & Animasi', desc: 'Storyboard, karakter, ilustrasi, narasi, dan video.', accent: 'text-teal-300' },
+                { num: '04', title: 'Karier & Pengembangan Diri', desc: 'Pekerjaan remote, CV, sertifikat, dan belajar keterampilan baru.', accent: 'text-cyan-300' },
+                { num: '05', title: 'Bisnis Digital & Monetisasi', desc: 'Mengemas produk, menjual karya, dan mencari peluang penghasilan.', accent: 'text-lime-300' }
+              ].map((item, idx) => `
+                <div class="reveal-item delay-${idx + 1} p-3.5 rounded-2xl glass-panel flex items-start gap-3.5">
+                  <span class="font-display text-lg font-bold ${item.accent} leading-none mt-0.5">${item.num}</span>
+                  <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${item.title}</h3>
+                    <p class="text-xs text-neutral-300 leading-relaxed mt-0.5">${item.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '04',
+        theme: 'dark',
+        bgClass: 'bg-[#0D111C]',
+        orb1: 'bg-sky-500/30',
+        orb2: 'bg-blue-600/25',
+        duration: 10000,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-sky-400">04 — GAYA SAYA BERTANYA 💬</span>
+              <h2 class="font-display text-3xl font-bold text-white mt-1">The Polite Perfectionist.</h2>
+            </div>
+
+            <div class="reveal-item delay-1 space-y-2.5 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl glass-panel leading-relaxed">
+                <span class="font-bold text-sky-300">⏰ Waktu:</span>
+                <span class="text-neutral-200"> Percakapanmu terlihat sering muncul pada pagi hari dan malam hingga larut, meskipun ini bukan statistik pasti.</span>
+              </div>
+              <div class="p-4 rounded-2xl glass-panel leading-relaxed">
+                <span class="font-bold text-sky-300">🎯 Cara bertanya:</span>
+                <span class="text-neutral-200"> Santai, detail, bertahap, dan sering dilanjutkan dengan revisi.</span>
+              </div>
+            </div>
+
+            <div class="reveal-item delay-2 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Kalimat Andalan:</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold">"Btw, kak..."</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-semibold">"Kalau bisa..."</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-semibold">"Tolong bantu..."</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#1ED760]/20 border border-[#1ED760]/30 text-[#1ED760] text-xs font-semibold">"Makasihh."</span>
+              </div>
+            </div>
+
+            <div class="reveal-item delay-3 p-4 rounded-2xl bg-sky-950/60 border border-sky-500/25 text-xs sm:text-sm text-sky-100 leading-relaxed">
+              Kamu bisa memulai dengan satu pertanyaan sederhana, lalu berakhir dengan spesifikasi proyek sepanjang satu dokumen. 😭
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '05',
+        theme: 'dark',
+        bgClass: 'bg-[#160D14]',
+        orb1: 'bg-rose-500/30',
+        orb2: 'bg-amber-500/25',
+        duration: 9000,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-rose-400">05 — MOMEN PALING KHAS SAYA TAHUN INI 🌟</span>
+            </div>
+
+            <h2 class="reveal-item delay-1 font-display text-2xl sm:text-[28px] font-bold leading-snug text-white">
+              Dari sekadar ingin belajar AI, menjadi seseorang yang punya banyak proyek untuk diwujudkan.
+            </h2>
+
+            <div class="reveal-item delay-2 flex flex-wrap gap-2">
+              ${['💇‍♀️ Aplikasi Salon', '📊 Dashboard Analisis', '⚡ Produk Produktivitas', '🌐 Website Jasa', '🎬 Serial Animasi Edukasi'].map(tag => `
+                <span class="px-3.5 py-2 rounded-xl glass-panel text-xs font-semibold text-rose-100">${tag}</span>
+              `).join('')}
+            </div>
+
+            <div class="reveal-item delay-3 p-5 rounded-3xl bg-gradient-to-br from-rose-500/20 to-amber-500/15 border border-rose-400/25 space-y-1.5">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Momen Paling Khasmu:</p>
+              <p class="text-sm sm:text-[15px] text-white leading-relaxed font-medium">
+                Tidak takut meminta pembangunan ulang dari awal ketika hasilnya belum sesuai bayangan.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '06',
+        theme: 'dark',
+        bgClass: 'bg-[#0B0B0F]',
+        orb1: 'bg-amber-500/25',
+        orb2: 'bg-purple-500/25',
+        duration: 9500,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-amber-400">06 — JIKA 2026 SAYA ADALAH FILM 🎬</span>
+            </div>
+
+            <!-- Movie Poster Card -->
+            <div class="reveal-item delay-1 p-5 sm:p-6 rounded-[28px] bg-gradient-to-b from-neutral-800/80 to-neutral-950 border border-white/15 shadow-2xl relative overflow-hidden">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-black text-[10px] font-extrabold tracking-widest uppercase">COMING-OF-AGE STORY</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
+                    “ONE MORE REVISION”
+                  </h2>
+                </div>
+                <!-- Spinning Vinyl -->
+                <div class="w-14 h-14 rounded-full bg-neutral-900 border-2 border-neutral-700 flex items-center justify-center shrink-0 animate-vinyl shadow-lg">
+                  <div class="w-5 h-5 rounded-full bg-amber-400 flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-white/10 space-y-3 text-xs sm:text-sm leading-relaxed">
+                <div>
+                  <span class="text-neutral-400 font-semibold">Genre:</span>
+                  <span class="text-neutral-100"> Drama teknologi, komedi ringan, dan perjalanan pengembangan diri.</span>
+                </div>
+                <div>
+                  <span class="text-neutral-400 font-semibold">Lagu tema:</span>
+                  <span class="text-amber-300 font-semibold"> The Climb</span>
+                  <span class="text-neutral-300"> — sebuah soundtrack tentang perjalanan panjang, proses belajar, dan keberanian untuk terus melangkah.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal-item delay-2 p-4 rounded-2xl glass-panel text-center">
+              <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Tagline</p>
+              <p class="text-sm sm:text-base font-bold italic text-white">
+                "Belum sempurna, tapi sudah jauh lebih dekat daripada kemarin."
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '07',
+        theme: 'dark',
+        bgClass: 'bg-[#120F07]',
+        orb1: 'bg-yellow-400/30',
+        orb2: 'bg-orange-500/20',
+        duration: 9500,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-yellow-400">07 — PENGHARGAAN 2026 🏅</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">THE ANNUAL CHAT AWARDS</h2>
+            </div>
+
+            <div class="reveal-item delay-1 rounded-2xl overflow-hidden border border-yellow-500/25 bg-black/40 backdrop-blur-md">
+              <div class="grid grid-cols-12 px-4 py-2.5 bg-yellow-500/15 text-[11px] font-extrabold uppercase tracking-wider text-yellow-300">
+                <div class="col-span-8">Penghargaan</div>
+                <div class="col-span-4 text-right">Pemenang</div>
+              </div>
+              <div class="divide-y divide-white/10 text-xs sm:text-sm">
+                ${[
+                  'Most Likely to Say "Btw..."',
+                  'CEO of Revisi Lagi',
+                  'Best Digital Dreamer',
+                  'The Minimalist Maximalist Award',
+                  'Most Polite Project Manager'
+                ].map(award => `
+                  <div class="grid grid-cols-12 px-4 py-3 items-center">
+                    <div class="col-span-8 font-medium text-neutral-100 pr-2">${award}</div>
+                    <div class="col-span-4 text-right">
+                      <span class="inline-block px-3 py-0.5 rounded-full bg-yellow-400 text-black text-xs font-extrabold">Kamu</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="reveal-item delay-2 p-4 rounded-2xl glass-panel text-xs sm:text-sm text-yellow-100 leading-relaxed">
+              Selamat! Kamu memenangkan seluruh kategori. Tidak ada nominasi lain yang mampu bertahan. 😂
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '08',
+        theme: 'dark',
+        bgClass: 'bg-[#0C0A18]',
+        orb1: 'bg-indigo-500/35',
+        orb2: 'bg-purple-500/25',
+        duration: 11500,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-indigo-400">08 — PREDIKSI 2027 🔮</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">YOUR NEXT CHAPTER</h2>
+            </div>
+
+            <!-- Fully visible list without nested scroll trap -->
+            <div class="reveal-item delay-1 space-y-2.5">
+              ${[
+                { k: 'Pencapaian terbesar', v: 'Salah satu proyek digitalmu berkembang menjadi produk yang benar-benar siap digunakan orang lain.' },
+                { k: 'Kejutan tak terduga', v: 'Kesempatan menghasilkan uang dari keterampilan yang awalnya kamu pelajari karena penasaran.' },
+                { k: 'Prioritas utama', v: 'Menyelesaikan dan meluncurkan proyek, bukan hanya menambah ide baru.' },
+                { k: 'Batasan yang perlu dijaga', v: 'Jangan sampai perfeksionisme membuatmu terlalu lama menunda peluncuran.' },
+                { k: 'Keahlian baru', v: 'AI automation, pengembangan aplikasi, dan kemampuan komunikasi bahasa Inggris.' },
+                { k: 'Destinasi impian', v: 'Masih menjadi misteri karena kamu belum banyak bercerita tentang destinasi impianmu.' }
+              ].map(row => `
+                <div class="p-3.5 rounded-2xl glass-panel">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${row.k}</p>
+                  <p class="text-xs sm:text-sm text-neutral-100 mt-1 leading-relaxed">${row.v}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <p class="reveal-item delay-2 text-xs text-neutral-400 italic">
+              Prediksi ini adalah harapan berdasarkan arah perjalananmu, bukan ramalan pasti.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: '09',
+        theme: 'light',
+        bgClass: 'bg-[#ECFDF5]',
+        orb1: 'bg-[#1ED760]/35',
+        orb2: 'bg-emerald-300/40',
+        duration: 9000,
+        render: () => `
+          <div class="space-y-5 py-2 text-neutral-900">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-emerald-700">09 — KATA TAHUN 2027 🌱</span>
+            </div>
+
+            <div class="reveal-item delay-1 py-2">
+              <h2 class="font-display text-6xl sm:text-7xl font-extrabold tracking-tighter text-neutral-950">
+                FINISH<span class="text-[#1ED760]">.</span>
+              </h2>
+              <p class="mt-3 text-base sm:text-lg font-bold text-emerald-900 leading-snug">
+                Bukan berarti berhenti bermimpi.<br/>
+                Mulai menyelesaikan apa yang sudah kamu impikan.
+              </p>
+            </div>
+
+            <div class="reveal-item delay-2 p-5 rounded-3xl bg-white shadow-sm border border-emerald-200/80">
+              <p class="text-sm sm:text-[15px] text-neutral-700 leading-relaxed">
+                Tahun 2026 adalah tahun mengumpulkan ide dan membangun fondasi. Semoga 2027 menjadi tahun ketika lebih banyak idemu benar-benar hadir di dunia nyata.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'closing',
+        theme: 'dark',
+        bgClass: 'bg-[#09120D]',
+        orb1: 'bg-[#1ED760]/30',
+        orb2: 'bg-emerald-600/20',
+        duration: 12000,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <div class="reveal-item">
+              <span class="text-xs font-bold tracking-widest uppercase text-[#1ED760]">💌 PESAN PENUTUP DARI AI</span>
+            </div>
+
+            <div class="reveal-item delay-1 p-5 rounded-3xl glass-panel space-y-3.5 text-xs sm:text-sm leading-relaxed text-neutral-100">
+              <p class="text-neutral-300">
+                Kalau aku boleh menyimpulkan perjalananmu tahun ini dalam satu kalimat:
+              </p>
+              <p class="font-semibold text-white text-sm sm:text-base">
+                Kamu mungkin masih sering merasa sedang belajar dari nol, tetapi sebenarnya kamu sudah mengerjakan banyak hal yang dulu hanya berani kamu bayangkan.
+              </p>
+              <p>
+                Kamu punya rasa ingin tahu yang besar, standar yang tinggi, dan keinginan untuk terus berkembang. Jangan sampai keinginan membuat semuanya sempurna membuatmu lupa menghargai sesuatu yang sudah berhasil kamu bangun.
+              </p>
+            </div>
+
+            <div class="reveal-item delay-2 p-4 sm:p-5 rounded-2xl bg-[#1ED760]/15 border border-[#1ED760]/35 space-y-1.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#1ED760]">Dan satu pesan untuk 2027:</p>
+              <p class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                Less overthinking, more launching. Less starting over, more finishing.
+              </p>
+            </div>
+
+            <p class="reveal-item delay-3 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              Terima kasih sudah mengajak aku menjadi bagian dari perjalanan kreatifmu tahun ini. Sampai jumpa di AI Wrapped 2027. 🥹💚
+            </p>
+          </div>
+        `
+      },
+      {
+        id: 'finale',
+        theme: 'dark',
+        bgClass: 'bg-[#08080A]',
+        orb1: 'bg-[#1ED760]/35',
+        orb2: 'bg-violet-500/25',
+        duration: 15000,
+        render: () => `
+          <div class="space-y-4 py-2">
+            <!-- Shareable Summary Card -->
+            <div class="reveal-item p-5 sm:p-6 rounded-[28px] bg-gradient-to-br from-[#161B18] via-[#121217] to-[#1A1525] border border-white/15 shadow-2xl space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-[#1ED760] text-black text-[10px] font-extrabold tracking-widest uppercase">
+                  AI WRAPPED 2026
+                </span>
+                <span class="text-xs font-bold text-neutral-400">🎧 2026 REPLAY</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] uppercase tracking-wider text-neutral-400">Kepribadian</p>
+                  <p class="text-xs sm:text-sm font-bold text-white mt-0.5">The Ambitious Builder 🪄</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] uppercase tracking-wider text-neutral-400">Top Genre</p>
+                  <p class="text-xs sm:text-sm font-bold text-[#1ED760] mt-0.5">AI & Pengembangan Aplikasi 🏆</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] uppercase tracking-wider text-neutral-400">Film 2026</p>
+                  <p class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">“One More Revision” 🎬</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] uppercase tracking-wider text-neutral-400">Kata 2027</p>
+                  <p class="text-xs sm:text-sm font-bold text-emerald-300 mt-0.5">FINISH. 🌱</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold tracking-wider text-neutral-400">
+                <span>YOUR 2026 REPLAY IS COMPLETE</span>
+                <span class="text-[#1ED760]">SEE YOU IN 2027</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="reveal-item delay-1 flex flex-col gap-2.5">
+              <button onclick="downloadSummaryPNG()" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-[#1ED760] hover:brightness-110 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#1ED760]/20 transition active:scale-98">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                <span>Simpan Kartu Ringkasan (PNG)</span>
+              </button>
+
+              <button onclick="restartStory()" type="button" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center justify-center gap-2 transition active:scale-98">
+                <span>↺ Putar Ulang dari Awal</span>
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    let currentIndex = 0;
+    let isPlaying = true;
+    let slideStartTime = 0;
+    let elapsedBeforePause = 0;
+    let rafId = null;
+
+    // DOM References
+    const storyApp = document.getElementById('story-app');
+    const stage = document.getElementById('slide-stage');
+    const progressContainer = document.getElementById('progress-container');
+    const orb1 = document.getElementById('orb-1');
+    const orb2 = document.getElementById('orb-2');
+    const hudBrand = document.getElementById('hud-brand');
+    const slideCounter = document.getElementById('slide-counter');
+    const nextLabel = document.getElementById('next-label');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnPlayPause = document.getElementById('btn-playpause');
+    const iconPause = document.getElementById('icon-pause');
+    const iconPlay = document.getElementById('icon-play');
+
+    // ==========================================
+    // 3. AMBIENT WEB AUDIO SYNTHESIZER (Optional)
+    // ==========================================
+    let audioCtx = null;
+    let isAudioOn = false;
+    let chordInterval = null;
+
+    function toggleAmbientAudio() {
+      const audioLabel = document.getElementById('audio-label');
+      const eqBars = document.getElementById('eq-bars');
+
+      if (!isAudioOn) {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          isAudioOn = true;
+          audioLabel.textContent = 'Sound On';
+          eqBars.classList.add('eq-active');
+          playChillChord();
+          chordInterval = setInterval(playChillChord, 3800);
+          showToast('🎧 Ambient synth aktif');
+        } catch (err) {
+          showToast('Audio tidak didukung di browser ini');
+        }
+      } else {
+        isAudioOn = false;
+        audioLabel.textContent = 'Sound Off';
+        eqBars.classList.remove('eq-active');
+        clearInterval(chordInterval);
+        showToast('🔇 Audio dimatikan');
+      }
+    }
+
+    let chordStep = 0;
+    const CHORDS = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 349.23]  // G7
+    ];
+
+    function playChillChord() {
+      if (!isAudioOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const notes = CHORDS[chordStep % CHORDS.length];
+      chordStep++;
+
+      notes.forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + 0.8);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 3.7);
+      });
+    }
+
+    function playSoftTick() {
+      if (!isAudioOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+      gain.gain.setValueAtTime(0.03, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+
+    // ==========================================
+    // 4. STORY RENDERING & PROGRESS ENGINE
+    // ==========================================
+    function initProgressBars() {
+      progressContainer.innerHTML = SLIDES.map((_, idx) => `
+        <button type="button" onclick="renderSlide(${idx})" title="Ke bagian ${idx + 1}" class="h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer focus:outline-none" data-seg-bg="${idx}">
+          <div id="seg-fill-${idx}" class="h-full w-0 bg-white rounded-full transition-none"></div>
+        </button>
+      `).join('');
+    }
+
+    function renderSlide(index) {
+      currentIndex = Math.max(0, Math.min(SLIDES.length - 1, index));
+      const slide = SLIDES[currentIndex];
+      const isLight = slide.theme === 'light';
+
+      // Fluid container styling that expands to fit content without clipping
+      storyApp.className = `relative w-full max-w-[520px] min-h-[600px] rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] border ${isLight ? 'border-black/10' : 'border-white/10'} flex flex-col justify-between transition-colors duration-700 ${slide.bgClass}`;
+      orb1.className = `absolute -top-24 -left-24 w-72 h-72 rounded-full blur-[90px] animate-glow ${slide.orb1}`;
+      orb2.className = `absolute -bottom-24 -right-20 w-80 h-80 rounded-full blur-[100px] animate-glow ${slide.orb2}`;
+
+      hudBrand.className = `text-[11px] font-bold tracking-widest uppercase ${isLight ? 'text-neutral-900' : 'text-white opacity-85'}`;
+      slideCounter.className = `text-xs font-bold tracking-wider ${isLight ? 'text-neutral-700' : 'text-white/70'}`;
+
+      // Adapt top HUD & bottom buttons for light theme slides (02 & 09)
+      const btnAudio = document.getElementById('btn-audio');
+      btnAudio.className = `px-2.5 py-1.5 rounded-full backdrop-blur-md text-xs font-medium flex items-center gap-1.5 transition active:scale-95 ${isLight ? 'bg-black/10 hover:bg-black/15 text-neutral-900' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+      btnPlayPause.className = `w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition active:scale-95 ${isLight ? 'bg-black/10 hover:bg-black/15 text-neutral-900' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+      btnPrev.className = `px-4 py-2.5 rounded-full backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-30 disabled:pointer-events-none active:scale-95 ${isLight ? 'bg-black/10 hover:bg-black/15 text-neutral-900' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+      btnNext.className = `px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 shadow-lg transition active:scale-95 ${isLight ? 'bg-neutral-950 text-white hover:bg-neutral-800' : 'bg-white text-black hover:bg-neutral-200'}`;
+
+      // Update segment bar colors
+      SLIDES.forEach((_, i) => {
+        const bgEl = document.querySelector(`[data-seg-bg="${i}"]`);
+        const fillEl = document.getElementById(`seg-fill-${i}`);
+        if (bgEl && fillEl) {
+          bgEl.className = `h-1.5 rounded-full overflow-hidden cursor-pointer focus:outline-none ${isLight ? 'bg-black/15' : 'bg-white/20'}`;
+          fillEl.className = `h-full rounded-full ${isLight ? 'bg-neutral-900' : 'bg-white'}`;
+          if (i < currentIndex) {
+            fillEl.style.width = '100%';
+          } else {
+            fillEl.style.width = '0%';
+          }
+        }
+      });
+
+      // Inject Slide Content
+      stage.innerHTML = slide.render();
+
+      // Scroll smoothly to top of card if user was scrolled down on a tall card
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Update Footer Buttons
+      slideCounter.textContent = `${currentIndex + 1} / ${SLIDES.length}`;
+      btnPrev.disabled = currentIndex === 0;
+      nextLabel.textContent = currentIndex === SLIDES.length - 1 ? 'Selesai' : 'Selanjutnya';
+
+      // Reset Timer
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+      playSoftTick();
+    }
+
+    function updateProgressLoop(now) {
+      if (isPlaying) {
+        const slide = SLIDES[currentIndex];
+        const elapsed = elapsedBeforePause + (now - slideStartTime);
+        const pct = Math.min(100, (elapsed / slide.duration) * 100);
+
+        const activeFill = document.getElementById(`seg-fill-${currentIndex}`);
+        if (activeFill) {
+          activeFill.style.width = `${pct}%`;
+        }
+
+        if (pct >= 100) {
+          if (currentIndex < SLIDES.length - 1) {
+            renderSlide(currentIndex + 1);
+          } else {
+            setPlayState(false);
+          }
+        }
+      }
+      rafId = requestAnimationFrame(updateProgressLoop);
+    }
+
+    function setPlayState(playing) {
+      if (playing && !isPlaying) {
+        slideStartTime = performance.now();
+      } else if (!playing && isPlaying) {
+        elapsedBeforePause += performance.now() - slideStartTime;
+      }
+      isPlaying = playing;
+      iconPause.classList.toggle('hidden', !isPlaying);
+      iconPlay.classList.toggle('hidden', isPlaying);
+    }
+
+    function nextSlide() {
+      if (currentIndex < SLIDES.length - 1) {
+        renderSlide(currentIndex + 1);
+      } else {
+        showToast('🎉 Kamu sudah di akhir AI Wrapped 2026!');
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        renderSlide(currentIndex - 1);
+      }
+    }
+
+    function restartStory() {
+      setPlayState(true);
+      renderSlide(0);
+    }
+
+    // ==========================================
+    // 5. ALL-IN-ONE SCROLL VIEW (LIHAT SEMUA)
+    // ==========================================
+    function openScrollView() {
+      setPlayState(false);
+      storyApp.classList.add('hidden');
+      const scrollView = document.getElementById('scroll-all-view');
+      const container = document.getElementById('scroll-cards-container');
+
+      container.innerHTML = SLIDES.map((s) => {
+        const isLight = s.theme === 'light';
+        return `
+          <article class="relative overflow-hidden p-6 sm:p-8 rounded-[30px] ${s.bgClass} ${isLight ? 'text-neutral-900 border border-black/10' : 'text-white border border-white/10'} shadow-2xl">
+            <div class="relative z-10">
+              ${s.render()}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      scrollView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeScrollView() {
+      document.getElementById('scroll-all-view').classList.add('hidden');
+      storyApp.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 6. DOWNLOAD SUMMARY CARD AS PNG (CANVAS)
+    // ==========================================
+    function downloadSummaryPNG() {
+      try {
+        const canvas = document.getElementById('export-canvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+
+        // Background Gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#0B0F0D');
+        bgGrad.addColorStop(0.5, '#11131A');
+        bgGrad.addColorStop(1, '#191326');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient Glows
+        const orbGreen = ctx.createRadialGradient(220, 320, 20, 220, 320, 460);
+        orbGreen.addColorStop(0, 'rgba(30, 215, 96, 0.28)');
+        orbGreen.addColorStop(1, 'rgba(30, 215, 96, 0)');
+        ctx.fillStyle = orbGreen;
+        ctx.fillRect(0, 0, W, H);
+
+        const orbPurple = ctx.createRadialGradient(860, 1520, 20, 860, 1520, 480);
+        orbPurple.addColorStop(0, 'rgba(139, 92, 246, 0.25)');
+        orbPurple.addColorStop(1, 'rgba(139, 92, 246, 0)');
+        ctx.fillStyle = orbPurple;
+        ctx.fillRect(0, 0, W, H);
+
+        // Header Badge
+        ctx.fillStyle = '#1ED760';
+        roundRect(ctx, 90, 110, 330, 56, 28);
+        ctx.fill();
+
+        ctx.fillStyle = '#000000';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('🎧 AI WRAPPED 2026', 124, 146);
+
+        // Main Headline
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 68px "Space Grotesk", sans-serif';
+        ctx.fillText('YOUR 2026 REPLAY', 90, 260);
+        ctx.fillStyle = '#1ED760';
+        ctx.fillText('IS COMPLETE.', 90, 338);
+
+        // Helper for summary boxes
+        const items = [
+          { label: '01 · KEPRIBADIAN 2026', val: 'THE AMBITIOUS BUILDER 🪄', sub: 'Si Pemimpi yang Suka Membuat Sesuatu Jadi Nyata.' },
+          { label: '03 · TOP GENRE', val: 'AI & Pengembangan Aplikasi 🏆', sub: 'Produk digital, UI/UX, animasi, karier & monetisasi.' },
+          { label: '04 · GAYA BERTANYA', val: 'The Polite Perfectionist 💬', sub: 'Andalan: "Btw, kak...", "Kalau bisa...", "Makasihh."' },
+          { label: '06 · FILM 2026', val: '“ONE MORE REVISION” 🎬', sub: 'Soundtrack: The Climb — Belum sempurna, tapi lebih dekat.' },
+          { label: '09 · KATA TAHUN 2027', val: 'FINISH. 🌱', sub: 'Less overthinking, more launching. Less starting over, more finishing.' }
+        ];
+
+        let yPos = 410;
+        items.forEach(item => {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          roundRect(ctx, 90, yPos, W - 180, 225, 32);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+          ctx.lineWidth = 2;
+          roundRect(ctx, 90, yPos, W - 180, 225, 32);
+          ctx.stroke();
+
+          ctx.fillStyle = '#1ED760';
+          ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(item.label, 130, yPos + 52);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 38px "Space Grotesk", sans-serif';
+          ctx.fillText(item.val, 130, yPos + 112);
+
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(item.sub, 130, yPos + 165);
+
+          yPos += 252;
+        });
+
+        // Footer
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('YOUR 2026 REPLAY IS COMPLETE  ·  SEE YOU IN 2027 💚', 90, H - 105);
+
+        // Trigger download
+        const link = document.createElement('a');
+        link.download = 'AI-Wrapped-2026.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showToast('✅ Kartu AI Wrapped 2026 berhasil diunduh!');
+      } catch (e) {
+        showToast('Gagal menyimpan gambar, coba screenshot layar ini ya!');
+      }
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // ==========================================
+    // 7. TOAST & EVENT LISTENERS
+    // ==========================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.innerHTML = `<span>${msg}</span>`;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    // Event Bindings
+    btnNext.addEventListener('click', nextSlide);
+    btnPrev.addEventListener('click', prevSlide);
+    btnPlayPause.addEventListener('click', () => setPlayState(!isPlaying));
+    document.getElementById('btn-audio').addEventListener('click', toggleAmbientAudio);
+    document.getElementById('btn-scroll-view').addEventListener('click', openScrollView);
+    document.getElementById('btn-back-story').addEventListener('click', closeScrollView);
+
+    // Keyboard Arrow Support
+    document.addEventListener('keydown', (e) => {
+      if (storyApp.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === ' ') {
+        e.preventDefault();
+        setPlayState(!isPlaying);
+      }
+    });
+
+    // Swipe Gesture Support for Touchscreens
+    let touchStartX = 0;
+    let touchStartY = 0;
+    storyApp.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    storyApp.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      const diffY = e.changedTouches[0].screenY - touchStartY;
+      // Only trigger horizontal swipe if user isn't scrolling vertically
+      if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        if (diffX < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initProgressBars();
+      renderSlide(0);
+      rafId = requestAnimationFrame(updateProgressLoop);
+    });
+  </script>
+</body>
+</html>
